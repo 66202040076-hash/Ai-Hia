@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบวัดระดับ "สมองอันน้อยนิด"</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #fef08a;
+            background-image: repeating-linear-gradient(45deg, #fef08a 25%, #facc15 25%, #facc15 50%, #fef08a 50%, #fef08a 75%, #facc15 75%, #facc15 100%);
+            background-size: 40px 40px;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        .shake-constant {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite;
+        }
+        .shake-hard {
+            animation: shake 0.1s cubic-bezier(.36,.07,.19,.97) both infinite;
+        }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        .rainbow-text {
+            background-image: linear-gradient(to left, violet, indigo, blue, green, yellow, orange, red);
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: rainbow 2s linear infinite;
+        }
+        @keyframes rainbow {
+            100% { background-position: -200% center; }
+        }
+        .blink {
+            animation: blinker 0.5s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+        .glitch {
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(11px, 9999px, 88px, 0); }
+            100% { clip: rect(44px, 9999px, 33px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(129px, 9999px, 36px, 0); }
+            100% { clip: rect(66px, 9999px, 86px, 0); }
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center p-2 relative overflow-hidden bg-red-500">
+
+    <!-- Sound Effects (Visual) -->
+    <div id="sound-fx" class="fixed pointer-events-none top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-6xl font-black text-red-600 hidden z-50 drop-shadow-[0_5px_5px_rgba(0,0,0,0.5)] whitespace-nowrap">
+        กาก!!!
+    </div>
+
+    <!-- Main Container -->
+    <div id="game-container" class="bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] rounded-3xl p-4 md:p-8 max-w-md w-full relative z-10 text-center transition-transform duration-100">
+        
+        <!-- Header -->
+        <h1 class="text-3xl md:text-4xl font-black mb-4 text-red-600 uppercase drop-shadow-md tracking-tighter">
+            แบบทดสอบ <br><span class="text-black text-2xl">หาเศษสมอง</span>
+        </h1>
+
+        <!-- Content Area -->
+        <div id="game-content" class="min-h-[350px] flex flex-col justify-center items-center relative">
+            
+            <!-- START -->
+            <div id="step-start" class="space-y-6 w-full">
+                <p class="text-xl text-gray-800 font-bold">มั่นหน้ามั่นโหนกมาจากไหน?</p>
+                <div class="relative w-32 h-32 mx-auto">
+                    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3R4YWF6eXJ6eXJ6eXJ6eXJ6eXJ6eXJ6eXJ6eXJ6eXJ6eSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/l41lFj8afPR4ljqZDq/giphy.gif" 
+                         class="w-full h-full object-cover rounded-full border-4 border-red-500 z-10 relative grayscale hover:grayscale-0 transition-all" 
+                         alt="Funny Face"
+                         onerror="this.src='https://placehold.co/150x150?text=HaHa'">
+                    <div class="absolute -top-2 -right-2 bg-black text-white text-xs font-bold px-2 py-1 rounded-full animate-bounce">
+                        ไอ้อ่อน!
+                    </div>
+                </div>
+                <button onclick="startGame()" class="w-full bg-red-600 text-white text-2xl font-bold py-4 px-8 rounded-2xl border-b-8 border-red-900 active:border-b-0 active:translate-y-2 transition-all shadow-xl hover:bg-red-700">
+                    กดสิ (รอพ่อตัดริบบิ้นหรอ)
+                </button>
+                <p class="text-xs text-gray-400">คำเตือน: โง่แล้วอย่าพาล</p>
+            </div>
+
+            <!-- LEVEL 1: Runaway -->
+            <div id="step-1" class="hidden w-full h-full relative">
+                <div class="bg-black text-white rounded-lg p-2 mb-4 inline-block">
+                    <span class="font-bold">ด่านที่ 1</span>
+                </div>
+                <h2 class="text-2xl font-bold mb-8 text-gray-800">คิดว่าตัวเองหน้าตาดีป่ะ?</h2>
+                
+                <div class="relative h-48 w-full">
+                    <button onclick="nextLevel(2)" class="absolute left-4 top-10 bg-gray-200 hover:bg-gray-300 text-gray-600 font-bold py-3 px-6 rounded-lg border-b-4 border-gray-400">
+                        สภาพดูไม่ได้ (ขี้เหร่)
+                    </button>
+
+                    <button id="runaway-btn" class="absolute right-4 top-10 bg-blue-500 text-white font-bold py-3 px-6 rounded-lg border-b-4 border-blue-700 shadow-lg z-20 whitespace-nowrap">
+                        หล่อ/สวย (มั่นหน้า)
+                    </button>
+                </div>
+            </div>
+
+            <!-- LEVEL 2: 7-11 -->
+            <div id="step-2" class="hidden space-y-4 w-full">
+                <div class="bg-black text-white rounded-lg p-2 mb-2 inline-block">
+                    <span class="font-bold">ด่านที่ 2</span>
+                </div>
+                <p class="text-xl font-medium">อะไรเอ่ย? เข้าก็ร้อง ออกก็ร้อง?</p>
+                
+                <div class="grid grid-cols-1 gap-3 w-full mt-4">
+                    <button onclick="wrongAnswer('โง่บรม! ผีพ่องงง')" class="bg-white hover:bg-red-50 text-gray-800 font-bold py-3 rounded-xl border-2 border-gray-200 hover:border-red-400 transition-colors">
+                        👻 ผีเปรตขอส่วนบุญ
+                    </button>
+                    <button onclick="wrongAnswer('สมองมีรอยหยักมั้ย? เด็กที่ไหนจะมาร้อง')" class="bg-white hover:bg-red-50 text-gray-800 font-bold py-3 rounded-xl border-2 border-gray-200 hover:border-red-400 transition-colors">
+                        👶 เด็กทารกหิวนม
+                    </button>
+                    <button onclick="nextLevel(3)" class="bg-green-100 hover:bg-green-200 text-green-800 font-bold py-3 rounded-xl border-2 border-green-300 transform hover:scale-105 transition-transform">
+                        🏪 เซเว่น อีเลฟเว่น
+                    </button>
+                </div>
+            </div>
+
+            <!-- LEVEL 3: Color Stroop -->
+            <div id="step-3" class="hidden space-y-4 w-full">
+                <div class="bg-black text-white rounded-lg p-2 mb-2 inline-block">
+                    <span class="font-bold">ด่านที่ 3</span>
+                </div>
+                <div class="bg-gray-900 p-4 rounded-lg transform rotate-1 mb-4 shadow-lg">
+                    <p class="text-3xl font-black text-red-500 glitch" data-text="กดปุ่มสีเขียว">
+                        "กดปุ่มสีเขียว"
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 w-full">
+                    <button onclick="wrongAnswer('ตาบอดสี หรือ อ่านหนังสือไม่ออก?')" class="h-32 bg-red-500 hover:bg-red-600 text-white text-2xl font-bold rounded-2xl border-b-8 border-red-800 active:border-b-0 active:translate-y-2">
+                        สีเขียว
+                    </button>
+                    <button onclick="nextLevel(4)" class="h-32 bg-green-500 hover:bg-green-600 text-white text-2xl font-bold rounded-2xl border-b-8 border-green-800 active:border-b-0 active:translate-y-2">
+                        สีแดง
+                    </button>
+                </div>
+            </div>
+
+            <!-- LEVEL 4: Don't Press -->
+            <div id="step-4" class="hidden space-y-4 w-full relative">
+                <div class="bg-black text-white rounded-lg p-2 mb-2 inline-block">
+                    <span class="font-bold">ด่านที่ 4</span>
+                </div>
+                <h2 class="text-2xl font-bold">ห้ามกดปุ่มสีแดง!</h2>
+                <p class="text-sm text-gray-500">พูดภาษามนุษย์รู้เรื่องป่ะ?</p>
+
+                <div class="mt-8 relative flex justify-center items-center h-40">
+                    <!-- Big Trap Button -->
+                    <button onclick="fakeExplosion()" class="w-40 h-40 rounded-full bg-red-600 border-b-8 border-red-900 text-white font-black text-xl shadow-[0_0_20px_rgba(255,0,0,0.6)] animate-pulse hover:scale-110 transition-transform active:scale-95">
+                        ห้ามกด!
+                    </button>
+                    
+                    <!-- Hidden Next Button -->
+                    <button id="lvl4-next" onclick="nextLevel(5)" class="hidden absolute -bottom-10 text-gray-400 underline hover:text-red-600 font-bold text-sm">
+                        ทางออกคนฉลาด (ซึ่งไม่ใช่เมิง)
+                    </button>
+                </div>
+            </div>
+
+            <!-- LEVEL 5: Broken Counter -->
+            <div id="step-5" class="hidden space-y-4 w-full">
+                <div class="bg-black text-white rounded-lg p-2 mb-2 inline-block">
+                    <span class="font-bold">ด่านที่ 5</span>
+                </div>
+                <h2 class="text-xl font-bold">กดให้ครบ 10 ครั้ง</h2>
+                <p class="text-sm text-gray-500">แค่นี้ทำไม่ได้ก็ไปเกิดใหม่ซะ</p>
+
+                <div class="mt-4">
+                    <div id="counter-display" class="text-6xl font-black text-indigo-600 mb-6 font-mono">0</div>
+                    
+                    <button id="counter-btn" onclick="clickCounter()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white text-2xl font-bold py-8 rounded-xl border-b-8 border-indigo-800 active:border-b-0 active:translate-y-2 select-none">
+                        กดสิวะ!
+                    </button>
+                </div>
+                <!-- Pity Button -->
+                <button id="lvl5-skip" onclick="nextLevel(6)" class="hidden mt-4 text-xs text-red-500 hover:text-red-700 font-bold underline">
+                    กดยอมแพ้เถอะ ไอ้อ่อน (ข้ามด่าน)
+                </button>
+            </div>
+
+            <!-- LEVEL 6: Typing Shame -->
+            <div id="step-6" class="hidden space-y-4 w-full">
+                <div class="bg-black text-white rounded-lg p-2 mb-2 inline-block">
+                    <span class="font-bold">ด่านที่ 6</span>
+                </div>
+                <h2 class="text-xl font-bold">ระบบคัดแยกขยะเปียก</h2>
+                <p class="text-md">พิมพ์คำว่า <span class="bg-gray-200 px-2 rounded font-mono text-red-600 font-bold select-all">"ฉันมันกากเอง"</span> เพื่อยอมรับความจริง</p>
+
+                <input type="text" id="shame-input" placeholder="พิมพ์ตรงนี้ ไอ่ขี้แพ้..." class="w-full p-4 text-center text-lg border-4 border-gray-300 rounded-xl focus:border-red-500 outline-none transition-colors">
+                
+                <button onclick="checkTyping()" class="w-full bg-black hover:bg-gray-800 text-white font-bold py-3 rounded-xl shadow-lg mt-2">
+                    ยืนยันความกาก
+                </button>
+            </div>
+
+            <!-- LEVEL 7: Math + Trick -->
+            <div id="step-7" class="hidden space-y-4 w-full relative">
+                <div class="bg-black text-white rounded-lg p-2 mb-2 inline-block">
+                    <span class="font-bold">ด่านที่ 7</span>
+                </div>
+                <h2 class="text-3xl font-medium">1 + 1 = ?</h2>
+                
+                <div class="grid grid-cols-1 gap-3 w-full mt-4 relative z-0">
+                    <button onclick="wrongAnswer('ง่ายไป! คิดตื้นๆ เหมือนสมองแกเลย')" class="bg-white border-2 border-gray-200 p-4 rounded-xl">2</button>
+                    <button onclick="wrongAnswer('กลับไปเรียนอนุบาลใหม่ไป๊!')" class="bg-white border-2 border-gray-200 p-4 rounded-xl">11</button>
+                    <button onclick="showFakeLoading()" class="bg-white border-2 border-gray-200 p-4 rounded-xl">2 (แต่เป็น 2 แบบป๋าเต็ด)</button>
+                </div>
+
+                <!-- Fake AD Overlay -->
+                <div id="fake-ad" class="absolute inset-0 bg-yellow-200 border-4 border-red-500 z-50 flex flex-col items-center justify-center p-2 transform rotate-1 shadow-2xl" style="display:none;">
+                    <h3 class="text-2xl font-black text-red-600 blink">🔥 ข่าวโคตรด่วน 🔥</h3>
+                    <p class="font-bold">พบผู้ป่วยต้องการสมองด่วน!</p>
+                    <p class="text-4xl font-bold mb-4">นั่นคือคุณ!</p>
+                    <button class="bg-red-600 text-white px-6 py-2 rounded-full animate-bounce">รับสมองฟรี กด!</button>
+                    
+                    <button onclick="closeAd()" class="absolute top-1 right-1 text-gray-500 text-xs p-2 hover:text-black font-bold border border-gray-400 bg-white rounded">
+                        [x] ปิดโฆษณา (รำคาญ)
+                    </button>
+                </div>
+            </div>
+
+            <!-- FAKE LOADING -->
+            <div id="step-loading" class="hidden w-full text-center">
+                <h2 class="text-2xl font-bold mb-4 text-red-600 blink">กำลังค้นหาเศษสมอง...</h2>
+                <div class="w-full bg-gray-200 rounded-full h-8 dark:bg-gray-700 mb-4 overflow-hidden border-4 border-black relative">
+                    <div id="progress-bar" class="bg-stripes h-full transition-all duration-300 flex items-center justify-center text-white font-bold text-sm" style="width: 0%">0%</div>
+                </div>
+                
+                <div id="loading-msgs" class="h-8 text-sm text-gray-600 font-mono">...</div>
+                
+                <!-- Fake Virus Alert -->
+                <div id="virus-alert" class="hidden mt-8 bg-red-100 border-4 border-red-600 text-red-800 p-4 rounded-xl shadow-xl transform rotate-2">
+                    <div class="flex items-center justify-center mb-2">
+                         <strong class="font-black text-3xl">FATAL ERROR</strong>
+                    </div>
+                    <span class="font-bold text-lg">ไม่พบสมองในระบบ! ว่างเปล่าจัดๆ!</span>
+                </div>
+            </div>
+
+            <!-- END SCREEN -->
+            <div id="step-end" class="hidden space-y-4 w-full">
+                <h1 class="text-5xl font-black text-gray-800 mb-2">จบซะที!</h1>
+                <p class="text-lg">สภาพของคุณคือ...</p>
+                <div class="text-8xl my-6 animate-pulse">💩</div>
+                <h2 class="text-3xl font-black text-white bg-black py-2 px-4 inline-block transform -rotate-3 shadow-lg border-2 border-white">
+                    "ผู้ประสบภัยทางสมอง"
+                </h2>
+                <p class="text-md text-red-600 font-bold mt-6 px-4">
+                    เสียเวลาเล่นจนจบได้นี่... ว่างมากหรือโง่กันแน่?<br>ไปหาหมอบ้างนะ เป็นห่วง (ถุย)
+                </p>
+                
+                <button onclick="location.reload()" class="mt-8 bg-gray-200 text-gray-500 font-bold py-4 px-10 rounded-full border-4 border-gray-400 shadow-inner hover:bg-gray-300 transition-colors">
+                    เล่นอีกทำไม? พอเถอะ
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="custom-modal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-2xl p-6 max-w-xs w-full mx-4 transform scale-90 transition-transform duration-200 border-4 border-red-600 text-center shadow-[0_0_30px_rgba(255,0,0,0.8)] relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-6 bg-red-600 flex items-center justify-center text-white text-xs font-bold tracking-widest">SYSTEM ALERT</div>
+            <div class="text-6xl mb-4 mt-6">🖕</div>
+            <h3 class="text-3xl font-black text-red-600 mb-2">โง่!!!</h3>
+            <p id="modal-msg" class="text-gray-800 mb-6 font-bold text-lg">ข้อความด่า</p>
+            <button onclick="closeModal()" class="w-full bg-black text-white font-bold py-3 rounded-xl hover:bg-gray-800 border-b-4 border-gray-600 active:border-b-0 active:translate-y-1">
+                เอาใหม่ (เผื่อจะฉลาดขึ้น)
+            </button>
+        </div>
+    </div>
+
+    <style>
+        .bg-stripes {
+            background-image: linear-gradient(45deg,rgba(0,0,0,.1) 25%,transparent 25%,transparent 50%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.1) 75%,transparent 75%,transparent);
+            background-size: 1rem 1rem;
+            background-color: #dc2626;
+        }
+    </style>
+
+    <script>
+        let currentLevel = 0;
+        let counterClicks = 0;
+        let counterResetCount = 0;
+
+        // Start
+        function startGame() {
+            playSound('ช้าชิบหาย!');
+            transitionTo(1);
+        }
+
+        function transitionTo(level) {
+            // Hide current
+            const current = document.querySelector('[id^="step-"]:not(.hidden)');
+            if(current) current.classList.add('hidden');
+
+            // Show next
+            const next = document.getElementById(`step-${level}`);
+            if(next) {
+                next.classList.remove('hidden');
+                next.classList.add('flex', 'flex-col', 'items-center');
+                currentLevel = level;
+                
+                // Specific Init Logic
+                if(level === 1) initRunawayButton();
+                if(level === 4) initDoNotPress();
+                if(level === 5) initCounter();
+                if(level === 7) initFakeAd();
+            }
+        }
+
+        function nextLevel(level) {
+            if(level > 1) playSound('ฟลุ๊คเปล่า?');
+            transitionTo(level);
+        }
+
+        // --- Logic Level 1: Runaway ---
+        function initRunawayButton() {
+            const btn = document.getElementById('runaway-btn');
+            const container = document.getElementById('step-1');
+            
+            const moveBtn = (e) => {
+                if(e.type === 'touchstart') e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const btnRect = btn.getBoundingClientRect();
+                
+                const maxX = rect.width - btnRect.width - 20;
+                const maxY = rect.height - btnRect.height - 100;
+
+                const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+                const randomY = Math.max(80, Math.floor(Math.random() * maxY));
+
+                btn.style.position = 'absolute';
+                btn.style.left = randomX + 'px';
+                btn.style.top = randomY + 'px';
+                
+                const texts = ["ฝันไปเถอะ", "กระจกมีมั้ย", "อย่ามั่นหน้า", "สภาพพพ", "กล้าเนอะ"];
+                btn.innerText = texts[Math.floor(Math.random() * texts.length)];
+                btn.classList.replace('bg-blue-500', 'bg-red-500');
+            };
+
+            btn.addEventListener('mouseover', moveBtn);
+            btn.addEventListener('touchstart', moveBtn);
+        }
+
+        // --- Logic Level 4: Do Not Press ---
+        function initDoNotPress() {
+            setTimeout(() => {
+                document.getElementById('lvl4-next').classList.remove('hidden');
+            }, 5000); 
+        }
+
+        function fakeExplosion() {
+            const container = document.getElementById('game-container');
+            container.classList.add('shake-hard');
+            document.body.style.backgroundColor = 'black';
+            playSound('พังหมดแล้ว!');
+            
+            setTimeout(() => {
+                container.classList.remove('shake-hard');
+                document.body.style.backgroundColor = '';
+                wrongAnswer('บอกภาษามนุษย์ไม่รู้เรื่องหรอ?');
+            }, 1000);
+        }
+
+        // --- Logic Level 5: Broken Counter ---
+        function initCounter() {
+            counterClicks = 0;
+            counterResetCount = 0;
+            updateCounterUI();
+        }
+
+        function clickCounter() {
+            const btn = document.getElementById('counter-btn');
+            
+            if(counterClicks === 8) {
+                if(Math.random() > 0.3) {
+                    counterClicks = 0;
+                    playSound('อุ๊ย มือลั่น');
+                    btn.innerText = "เริ่มใหม่ไอ้กาก!";
+                    btn.classList.add('bg-red-500');
+                    setTimeout(() => btn.classList.remove('bg-red-500'), 500);
+                    counterResetCount++;
+                } else {
+                    counterClicks++;
+                }
+            } else if (counterClicks === 9) {
+                 btn.style.transform = `translateX(${Math.random() < 0.5 ? '-50px' : '50px'})`;
+                 setTimeout(() => btn.style.transform = 'none', 300);
+                 counterClicks++;
+            } else {
+                counterClicks++;
+                btn.innerText = "กดสิวะ!";
+            }
+
+            if(counterClicks >= 10) {
+                nextLevel(6);
+            }
+
+            if(counterResetCount >= 2) {
+                document.getElementById('lvl5-skip').classList.remove('hidden');
+            }
+
+            updateCounterUI();
+        }
+
+        function updateCounterUI() {
+            document.getElementById('counter-display').innerText = counterClicks;
+        }
+
+        // --- Logic Level 6: Typing ---
+        function checkTyping() {
+            const val = document.getElementById('shame-input').value.trim();
+            if(val === 'ฉันมันกากเอง') {
+                nextLevel(7);
+            } else {
+                wrongAnswer('พิมพ์แค่นี้ก็ผิด ไปเรียนประถมใหม่ไป!');
+            }
+        }
+
+        // --- Logic Level 7: Fake Ad ---
+        function initFakeAd() {
+            setTimeout(() => {
+                document.getElementById('fake-ad').style.display = 'flex';
+            }, 1000);
+        }
+
+        function closeAd() {
+            document.getElementById('fake-ad').style.display = 'none';
+        }
+
+        // --- Loading & End ---
+        function showFakeLoading() {
+            document.getElementById('step-7').classList.add('hidden');
+            document.getElementById('step-loading').classList.remove('hidden');
+            
+            let width = 0;
+            const bar = document.getElementById('progress-bar');
+            const msg = document.getElementById('loading-msgs');
+            const msgs = ["ไม่พบสมอง...", "ความโง่ทะลุพิกัด...", "เสียดายค่าเน็ต...", "โง่จนคอมค้าง...", "ติดต่อศรีธัญญา..."];
+            
+            const interval = setInterval(() => {
+                if(width >= 100) {
+                    clearInterval(interval);
+                    document.getElementById('virus-alert').classList.remove('hidden');
+                    playSound('ตายซะ!');
+                    
+                    setTimeout(() => {
+                        finishGame();
+                    }, 3000);
+                } else {
+                    width += Math.random() * 2;
+                    if(width > 100) width = 100;
+                    bar.style.width = width + '%';
+                    bar.innerText = Math.floor(width) + '%';
+                    
+                    if(Math.floor(width) % 20 === 0) {
+                        msg.innerText = msgs[Math.floor(Math.random() * msgs.length)];
+                    }
+                }
+            }, 100);
+        }
+
+        function finishGame() {
+            document.getElementById('step-loading').classList.add('hidden');
+            document.getElementById('step-end').classList.remove('hidden');
+            playSound('เห้อ...');
+        }
+
+        // --- Global Utils ---
+        function wrongAnswer(msg) {
+            playSound('โง่!!!');
+            const modal = document.getElementById('custom-modal');
+            const modalMsg = document.getElementById('modal-msg');
+            const modalContent = modal.querySelector('div');
+
+            modalMsg.innerText = msg;
+            modal.classList.remove('hidden');
+            void modal.offsetWidth;
+            
+            modal.classList.remove('opacity-0');
+            modalContent.classList.remove('scale-90');
+            modalContent.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            const modalContent = modal.querySelector('div');
+
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-90');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function playSound(text) {
+            const fx = document.getElementById('sound-fx');
+            fx.innerText = text;
+            fx.classList.remove('hidden');
+            fx.style.top = (20 + Math.random() * 60) + '%';
+            fx.style.left = (20 + Math.random() * 60) + '%';
+            fx.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 40 - 20}deg)`;
+
+            setTimeout(() => {
+                fx.classList.add('hidden');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
